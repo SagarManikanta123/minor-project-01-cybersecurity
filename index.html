@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minor Project 01 — Cybersecurity & Networking Foundations</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1120;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 2rem;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; line-height: 1.2; }
+    .subtitle { color: var(--muted); margin: 0; max-width: 720px; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav a {
+      display: inline-block;
+      padding: 0.75rem 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+    main { padding: 2rem 0 4rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h3 { margin: 1.25rem 0 0.5rem; font-size: 1rem; color: var(--text); }
+    p { margin: 0 0 0.75rem; }
+    ul, ol { margin: 0.5rem 0 0.75rem 1.25rem; padding: 0; }
+    li { margin-bottom: 0.35rem; }
+    code {
+      background: var(--surface-alt);
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #7dd3fc;
+    }
+    .table-wrap { overflow-x: auto; margin: 0.75rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr auto;
+      gap: 0.75rem;
+      align-items: end;
+      margin: 1rem 0;
+    }
+    @media (max-width: 640px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+    input, select, button {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      padding: 0.65rem 1.25rem;
+    }
+    button:hover { opacity: 0.92; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-family: ui-monospace, monospace; font-size: 0.98rem; color: var(--ok); margin-top: 0.2rem; }
+    .error { color: #f87171; font-size: 0.88rem; margin-top: 0.5rem; }
+    .scenario {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .scenario h3 { margin: 0 0 0.35rem; color: var(--warn); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .print-btn {
+      width: auto;
+      margin-top: 1rem;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">MINOR PROJECT 01 &bull; CYBERSECURITY</div>
+      <h1>Cybersecurity &amp; Computer Networking Foundations</h1>
+      <p class="subtitle">A structured report covering all 10 project objectives—CIA Triad, risk taxonomy, security domains, network architectures, TCP/IP, IPv4/IPv6 addressing, VLSM subnetting, and troubleshooting—with a live IPv4 subnet calculator.</p>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="#s1">1. Intro</a>
+      <a href="#s2">2. CIA Triad</a>
+      <a href="#s3">3. Risk Terms</a>
+      <a href="#s4">4. Domains</a>
+      <a href="#s5">5. Network Types</a>
+      <a href="#s6">6. Devices</a>
+      <a href="#s7">7. Internet &amp; TCP/IP</a>
+      <a href="#s8">8. IPv4 / IPv6</a>
+      <a href="#s9">9. Subnetting Lab</a>
+      <a href="#s10">10. Troubleshooting</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="s1">
+      <h2>1. Introduction to Cybersecurity</h2>
+      <p>Cybersecurity is the practice of protecting systems, networks, programs, and digital data from unauthorized access, disruption, modification, or destruction. As organizations rely on cloud platforms, connected devices, and remote work, security ensures business continuity, protects user privacy, and preserves trust in digital services.</p>
+      <ul>
+        <li>Prevent unauthorized access and data breaches.</li>
+        <li>Ensure systems and services remain reliable and accessible.</li>
+        <li>Detect, respond to, and recover quickly from security incidents.</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. The CIA Triad</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Pillar</th><th>Definition</th><th>Controls</th><th>Real-World Failure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Confidentiality</strong></td><td>Ensuring data is accessible only to authorized individuals.</td><td>AES-256, TLS 1.3, MFA, RBAC</td><td>Leaked customer database on a public cloud bucket.</td></tr>
+            <tr><td><strong>Integrity</strong></td><td>Ensuring data remains accurate, complete, and unaltered.</td><td>SHA-256 hashing, digital signatures, version control</td><td>Man-in-the-middle modifying bank transfer amounts.</td></tr>
+            <tr><td><strong>Availability</strong></td><td>Ensuring systems and data are accessible when needed.</td><td>Redundancy, backups, load balancing, DDoS protection</td><td>Ransomware encrypting hospital servers.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2>3. Threats, Vulnerabilities, Risks, and Attacks</h2>
+      <ul>
+        <li><strong>Threat:</strong> Any circumstance or event with the potential to harm a system or asset (e.g., malware, insider threat, phishing actor).</li>
+        <li><strong>Vulnerability:</strong> A weakness or flaw that a threat can exploit (e.g., unpatched software, default passwords, open ports).</li>
+        <li><strong>Risk:</strong> The likelihood that a threat exploits a vulnerability multiplied by impact (<code>Risk = Likelihood &times; Impact</code>).</li>
+        <li><strong>Attack:</strong> The actual action taken by a threat actor to exploit a vulnerability (e.g., SQL injection, brute-force login).</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <h2>4. Major Domains of Cybersecurity</h2>
+      <ul>
+        <li><strong>Network Security:</strong> Firewalls, IDS/IPS, VPNs, and network segmentation.</li>
+        <li><strong>Application Security:</strong> Secure coding, input validation, code reviews, and OWASP Top 10 defenses.</li>
+        <li><strong>Cloud Security:</strong> Securing cloud workloads, APIs, storage, and IAM under the shared responsibility model.</li>
+        <li><strong>Endpoint Security:</strong> EDR/antivirus, disk encryption, and patch management on laptops, servers, and mobile devices.</li>
+        <li><strong>Information Security (InfoSec):</strong> Governance, policies, and compliance protecting data in digital, physical, and procedural forms.</li>
+      </ul>
+    </section>
+
+    <section id="s5">
+      <h2>5. Computer Networking &amp; Network Types</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Full Name</th><th>Typical Range</th><th>Common Use Cases</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PAN</strong></td><td>Personal Area Network</td><td>~1–10 m</td><td>Bluetooth earbuds, smartwatch paired with a phone.</td></tr>
+            <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Building / Campus</td><td>Office Ethernet, home Wi-Fi network.</td></tr>
+            <tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>City (~5–50 km)</td><td>Municipal Wi-Fi, university campuses across a town.</td></tr>
+            <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Country / Global</td><td>The Internet, branch offices over MPLS/VPN.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. Functions of Networking Devices</h2>
+      <ul>
+        <li><strong>Hub (Layer 1):</strong> Broadcasts signals to all ports indiscriminately; legacy device with collision and security risks.</li>
+        <li><strong>Switch (Layer 2):</strong> Uses MAC address tables to forward frames only to the destination port.</li>
+        <li><strong>Router (Layer 3):</strong> Connects different networks/subnets and forwards packets using IP routing tables.</li>
+        <li><strong>Firewall (Layers 3–7):</strong> Monitors and filters traffic based on IP, port, protocol, or application state.</li>
+        <li><strong>Access Point (AP):</strong> Bridges wireless Wi-Fi clients to a wired LAN.</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. How the Internet Works (DNS, IP, TCP/IP, Web Servers)</h2>
+      <ol>
+        <li><strong>DNS Resolution:</strong> Translates <code>example.com</code> into an IP address (e.g., <code>93.184.216.34</code>).</li>
+        <li><strong>TCP/IP Handshake:</strong> Establishes a reliable connection via <code>SYN &rarr; SYN-ACK &rarr; ACK</code>.</li>
+        <li><strong>TLS Handshake:</strong> Negotiates encryption keys and verifies the server certificate for HTTPS.</li>
+        <li><strong>HTTP Request &amp; Response:</strong> Browser sends <code>GET</code>; web server (Nginx/Apache) returns HTML/CSS/JS.</li>
+        <li><strong>Rendering:</strong> Browser parses and displays the webpage.</li>
+      </ol>
+      <p><strong>TCP/IP 4-Layer Model:</strong> Application (HTTP/HTTPS, DNS, SSH) &bull; Transport (TCP, UDP) &bull; Internet (IPv4, IPv6, ICMP) &bull; Network Access (Ethernet, Wi-Fi).</p>
+    </section>
+
+    <section id="s8">
+      <h2>8. IPv4 vs. IPv6, Classes, Private/Public IPs &amp; Subnet Masks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Address Length</strong></td><td>32-bit</td><td>128-bit</td></tr>
+            <tr><td><strong>Format</strong></td><td>Dotted decimal (<code>192.168.1.1</code>)</td><td>Hexadecimal (<code>2001:0db8::1</code>)</td></tr>
+            <tr><td><strong>Address Space</strong></td><td>~4.3 billion addresses</td><td>~3.4 &times; 10<sup>38</sup> addresses</td></tr>
+            <tr><td><strong>NAT Usage</strong></td><td>Widely used to conserve IPs</td><td>Generally not required</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Legacy Classes:</strong> Class A (<code>1–126</code>, <code>/8</code>) &bull; Class B (<code>128–191</code>, <code>/16</code>) &bull; Class C (<code>192–223</code>, <code>/24</code>) &bull; Loopback (<code>127.0.0.0/8</code>).</li>
+        <li><strong>Private Ranges (RFC 1918):</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>.</li>
+        <li><strong>Subnet Masks:</strong> Separate the network bits (<code>1</code>) from host bits (<code>0</code>). Example: <code>/24</code> = <code>255.255.255.0</code> (254 usable hosts).</li>
+      </ul>
+    </section>
+
+    <section id="s9">
+      <h2>9. Practical Subnetting (VLSM) &amp; Interactive Calculator</h2>
+      <p>Example allocation dividing <code>192.168.10.0/24</code> for Engineering (100 hosts), Sales (50 hosts), and IT Admin (20 hosts):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Department</th><th>Hosts Needed</th><th>CIDR / Mask</th><th>Network ID</th><th>Usable Range</th><th>Broadcast</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Engineering</td><td>100</td><td><code>/25</code> (<code>255.255.255.128</code>)</td><td><code>192.168.10.0</code></td><td><code>.1 – .126</code></td><td><code>192.168.10.127</code></td></tr>
+            <tr><td>Sales</td><td>50</td><td><code>/26</code> (<code>255.255.255.192</code>)</td><td><code>192.168.10.128</code></td><td><code>.129 – .190</code></td><td><code>192.168.10.191</code></td></tr>
+            <tr><td>IT Admin</td><td>20</td><td><code>/27</code> (<code>255.255.255.224</code>)</td><td><code>192.168.10.192</code></td><td><code>.193 – .222</code></td><td><code>192.168.10.223</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Interactive IPv4 Subnet Calculator</h3>
+      <div class="calc-grid">
+        <div>
+          <label for="ipInput">IPv4 Address</label>
+          <input id="ipInput" type="text" value="192.168.10.0" placeholder="e.g. 192.168.10.0" />
+        </div>
+        <div>
+          <label for="cidrInput">Prefix Length (CIDR)</label>
+          <select id="cidrInput"></select>
+        </div>
+        <div>
+          <button onclick="calculateSubnet()">Calculate</button>
+        </div>
+      </div>
+      <div id="calcError" class="error"></div>
+      <div id="calcResults" class="result-grid"></div>
+    </section>
+
+    <section id="s10">
+      <h2>10. Real-World Troubleshooting Scenarios</h2>
+      <div class="scenario">
+        <h3>Scenario 1: Can Ping IPs, Cannot Load Domains</h3>
+        <p><strong>Diagnosis:</strong> Run <code>nslookup example.com</code> and <code>ipconfig /all</code>.<br>
+        <strong>Root Cause &amp; Fix:</strong> Misconfigured/unreachable DNS server. Restore DNS IP (e.g., internal DNS, <code>1.1.1.1</code>, or <code>8.8.8.8</code>) and run <code>ipconfig /flushdns</code>.</p>
+      </div>
+      <div class="scenario">
+        <h3>Scenario 2: Device Stuck on 169.254.x.x (APIPA)</h3>
+        <p><strong>Diagnosis:</strong> Check DHCP server logs, lease pool exhaustion, and switch port VLAN.<br>
+        <strong>Root Cause &amp; Fix:</strong> DHCP unreachable. Expand scope/fix VLAN trunking, then run <code>ipconfig /release &amp;&amp; ipconfig /renew</code>.</p>
+      </div>
+      <div class="scenario">
+        <h3>Scenario 3: Suspicious Outbound Port 4444 Traffic</h3>
+        <p><strong>Diagnosis:</strong> Isolate host, inspect active sockets via <code>netstat -ano</code> and EDR telemetry.<br>
+        <strong>Root Cause &amp; Fix:</strong> Likely C2 beacon from phishing payload. Block destination IP on firewall, reimage host, reset credentials/MFA, and alert team.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Minor Project 01 &bull; Cybersecurity &amp; Computer Networking Foundations</div>
+  </footer>
+
+  <script>
+    const cidrSelect = document.getElementById("cidrInput");
+    for (let i = 0; i <= 32; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = "/" + i;
+      if (i === 25) opt.selected = true;
+      cidrSelect.appendChild(opt);
+    }
+
+    function ipToInt(ip) {
+      const parts = ip.trim().split(".");
+      if (parts.length !== 4) return null;
+      let res = 0;
+      for (const p of parts) {
+        if (!/^\d+$/.test(p)) return null;
+        const n = Number(p);
+        if (n < 0 || n > 255) return null;
+        res = (res << 8) + n;
+      }
+      return res >>> 0;
+    }
+
+    function intToIp(int) {
+      return [
+        (int >>> 24) & 255,
+        (int >>> 16) & 255,
+        (int >>> 8) & 255,
+        int & 255
+      ].join(".");
+    }
+
+    function calculateSubnet() {
+      const err = document.getElementById("calcError");
+      const out = document.getElementById("calcResults");
+      err.textContent = "";
+      out.innerHTML = "";
+
+      const ipInt = ipToInt(document.getElementById("ipInput").value);
+      const cidr = Number(cidrSelect.value);
+      if (ipInt === null) {
+        err.textContent = "Please enter a valid IPv4 address (e.g., 192.168.10.0).";
+        return;
+      }
+
+      const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+      const network = (ipInt & mask) >>> 0;
+      const broadcast = (network | (~mask >>> 0)) >>> 0;
+      const total = Math.pow(2, 32 - cidr);
+      const usable = cidr >= 31 ? total : Math.max(0, total - 2);
+      const firstHost = cidr >= 31 ? network : (network + 1) >>> 0;
+      const lastHost = cidr >= 31 ? broadcast : (broadcast - 1) >>> 0;
+
+      const items = [
+        ["Network Address", intToIp(network) + "/" + cidr],
+        ["Subnet Mask", intToIp(mask)],
+        ["Broadcast Address", intToIp(broadcast)],
+        ["First Usable IP", intToIp(firstHost)],
+        ["Last Usable IP", intToIp(lastHost)],
+        ["Total / Usable IPs", total.toLocaleString() + " / " + usable.toLocaleString()]
+      ];
+
+      for (const [label, val] of items) {
+        const div = document.createElement("div");
+        div.className = "stat";
+        div.innerHTML = `<div class="stat-label">${label}</div><div class="stat-val">${val}</div>`;
+        out.appendChild(div);
+      }
+    }
+
+    calculateSubnet();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minor Project 01 — Cybersecurity & Networking Foundations</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1120;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 2rem;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; line-height: 1.2; }
+    .subtitle { color: var(--muted); margin: 0; max-width: 720px; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    nav a {
+      display: inline-block;
+      padding: 0.75rem 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--accent); }
+    main { padding: 2rem 0 4rem; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h3 { margin: 1.25rem 0 0.5rem; font-size: 1rem; color: var(--text); }
+    p { margin: 0 0 0.75rem; }
+    ul, ol { margin: 0.5rem 0 0.75rem 1.25rem; padding: 0; }
+    li { margin-bottom: 0.35rem; }
+    code {
+      background: var(--surface-alt);
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #7dd3fc;
+    }
+    .table-wrap { overflow-x: auto; margin: 0.75rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr auto;
+      gap: 0.75rem;
+      align-items: end;
+      margin: 1rem 0;
+    }
+    @media (max-width: 640px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+    input, select, button {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      padding: 0.65rem 1.25rem;
+    }
+    button:hover { opacity: 0.92; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-family: ui-monospace, monospace; font-size: 0.98rem; color: var(--ok); margin-top: 0.2rem; }
+    .error { color: #f87171; font-size: 0.88rem; margin-top: 0.5rem; }
+    .scenario {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .scenario h3 { margin: 0 0 0.35rem; color: var(--warn); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .print-btn {
+      width: auto;
+      margin-top: 1rem;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">MINOR PROJECT 01 &bull; CYBERSECURITY</div>
+      <h1>Cybersecurity &amp; Computer Networking Foundations</h1>
+      <p class="subtitle">A structured report covering all 10 project objectives—CIA Triad, risk taxonomy, security domains, network architectures, TCP/IP, IPv4/IPv6 addressing, VLSM subnetting, and troubleshooting—with a live IPv4 subnet calculator.</p>
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container">
+      <a href="#s1">1. Intro</a>
+      <a href="#s2">2. CIA Triad</a>
+      <a href="#s3">3. Risk Terms</a>
+      <a href="#s4">4. Domains</a>
+      <a href="#s5">5. Network Types</a>
+      <a href="#s6">6. Devices</a>
+      <a href="#s7">7. Internet &amp; TCP/IP</a>
+      <a href="#s8">8. IPv4 / IPv6</a>
+      <a href="#s9">9. Subnetting Lab</a>
+      <a href="#s10">10. Troubleshooting</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="s1">
+      <h2>1. Introduction to Cybersecurity</h2>
+      <p>Cybersecurity is the practice of protecting systems, networks, programs, and digital data from unauthorized access, disruption, modification, or destruction. As organizations rely on cloud platforms, connected devices, and remote work, security ensures business continuity, protects user privacy, and preserves trust in digital services.</p>
+      <ul>
+        <li>Prevent unauthorized access and data breaches.</li>
+        <li>Ensure systems and services remain reliable and accessible.</li>
+        <li>Detect, respond to, and recover quickly from security incidents.</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. The CIA Triad</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Pillar</th><th>Definition</th><th>Controls</th><th>Real-World Failure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Confidentiality</strong></td><td>Ensuring data is accessible only to authorized individuals.</td><td>AES-256, TLS 1.3, MFA, RBAC</td><td>Leaked customer database on a public cloud bucket.</td></tr>
+            <tr><td><strong>Integrity</strong></td><td>Ensuring data remains accurate, complete, and unaltered.</td><td>SHA-256 hashing, digital signatures, version control</td><td>Man-in-the-middle modifying bank transfer amounts.</td></tr>
+            <tr><td><strong>Availability</strong></td><td>Ensuring systems and data are accessible when needed.</td><td>Redundancy, backups, load balancing, DDoS protection</td><td>Ransomware encrypting hospital servers.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2>3. Threats, Vulnerabilities, Risks, and Attacks</h2>
+      <ul>
+        <li><strong>Threat:</strong> Any circumstance or event with the potential to harm a system or asset (e.g., malware, insider threat, phishing actor).</li>
+        <li><strong>Vulnerability:</strong> A weakness or flaw that a threat can exploit (e.g., unpatched software, default passwords, open ports).</li>
+        <li><strong>Risk:</strong> The likelihood that a threat exploits a vulnerability multiplied by impact (<code>Risk = Likelihood &times; Impact</code>).</li>
+        <li><strong>Attack:</strong> The actual action taken by a threat actor to exploit a vulnerability (e.g., SQL injection, brute-force login).</li>
+      </ul>
+    </section>
+
+    <section id="s4">
+      <h2>4. Major Domains of Cybersecurity</h2>
+      <ul>
+        <li><strong>Network Security:</strong> Firewalls, IDS/IPS, VPNs, and network segmentation.</li>
+        <li><strong>Application Security:</strong> Secure coding, input validation, code reviews, and OWASP Top 10 defenses.</li>
+        <li><strong>Cloud Security:</strong> Securing cloud workloads, APIs, storage, and IAM under the shared responsibility model.</li>
+        <li><strong>Endpoint Security:</strong> EDR/antivirus, disk encryption, and patch management on laptops, servers, and mobile devices.</li>
+        <li><strong>Information Security (InfoSec):</strong> Governance, policies, and compliance protecting data in digital, physical, and procedural forms.</li>
+      </ul>
+    </section>
+
+    <section id="s5">
+      <h2>5. Computer Networking &amp; Network Types</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Full Name</th><th>Typical Range</th><th>Common Use Cases</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PAN</strong></td><td>Personal Area Network</td><td>~1–10 m</td><td>Bluetooth earbuds, smartwatch paired with a phone.</td></tr>
+            <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Building / Campus</td><td>Office Ethernet, home Wi-Fi network.</td></tr>
+            <tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>City (~5–50 km)</td><td>Municipal Wi-Fi, university campuses across a town.</td></tr>
+            <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Country / Global</td><td>The Internet, branch offices over MPLS/VPN.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. Functions of Networking Devices</h2>
+      <ul>
+        <li><strong>Hub (Layer 1):</strong> Broadcasts signals to all ports indiscriminately; legacy device with collision and security risks.</li>
+        <li><strong>Switch (Layer 2):</strong> Uses MAC address tables to forward frames only to the destination port.</li>
+        <li><strong>Router (Layer 3):</strong> Connects different networks/subnets and forwards packets using IP routing tables.</li>
+        <li><strong>Firewall (Layers 3–7):</strong> Monitors and filters traffic based on IP, port, protocol, or application state.</li>
+        <li><strong>Access Point (AP):</strong> Bridges wireless Wi-Fi clients to a wired LAN.</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. How the Internet Works (DNS, IP, TCP/IP, Web Servers)</h2>
+      <ol>
+        <li><strong>DNS Resolution:</strong> Translates <code>example.com</code> into an IP address (e.g., <code>93.184.216.34</code>).</li>
+        <li><strong>TCP/IP Handshake:</strong> Establishes a reliable connection via <code>SYN &rarr; SYN-ACK &rarr; ACK</code>.</li>
+        <li><strong>TLS Handshake:</strong> Negotiates encryption keys and verifies the server certificate for HTTPS.</li>
+        <li><strong>HTTP Request &amp; Response:</strong> Browser sends <code>GET</code>; web server (Nginx/Apache) returns HTML/CSS/JS.</li>
+        <li><strong>Rendering:</strong> Browser parses and displays the webpage.</li>
+      </ol>
+      <p><strong>TCP/IP 4-Layer Model:</strong> Application (HTTP/HTTPS, DNS, SSH) &bull; Transport (TCP, UDP) &bull; Internet (IPv4, IPv6, ICMP) &bull; Network Access (Ethernet, Wi-Fi).</p>
+    </section>
+
+    <section id="s8">
+      <h2>8. IPv4 vs. IPv6, Classes, Private/Public IPs &amp; Subnet Masks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Address Length</strong></td><td>32-bit</td><td>128-bit</td></tr>
+            <tr><td><strong>Format</strong></td><td>Dotted decimal (<code>192.168.1.1</code>)</td><td>Hexadecimal (<code>2001:0db8::1</code>)</td></tr>
+            <tr><td><strong>Address Space</strong></td><td>~4.3 billion addresses</td><td>~3.4 &times; 10<sup>38</sup> addresses</td></tr>
+            <tr><td><strong>NAT Usage</strong></td><td>Widely used to conserve IPs</td><td>Generally not required</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Legacy Classes:</strong> Class A (<code>1–126</code>, <code>/8</code>) &bull; Class B (<code>128–191</code>, <code>/16</code>) &bull; Class C (<code>192–223</code>, <code>/24</code>) &bull; Loopback (<code>127.0.0.0/8</code>).</li>
+        <li><strong>Private Ranges (RFC 1918):</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>.</li>
+        <li><strong>Subnet Masks:</strong> Separate the network bits (<code>1</code>) from host bits (<code>0</code>). Example: <code>/24</code> = <code>255.255.255.0</code> (254 usable hosts).</li>
+      </ul>
+    </section>
+
+    <section id="s9">
+      <h2>9. Practical Subnetting (VLSM) &amp; Interactive Calculator</h2>
+      <p>Example allocation dividing <code>192.168.10.0/24</code> for Engineering (100 hosts), Sales (50 hosts), and IT Admin (20 hosts):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Department</th><th>Hosts Needed</th><th>CIDR / Mask</th><th>Network ID</th><th>Usable Range</th><th>Broadcast</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Engineering</td><td>100</td><td><code>/25</code> (<code>255.255.255.128</code>)</td><td><code>192.168.10.0</code></td><td><code>.1 – .126</code></td><td><code>192.168.10.127</code></td></tr>
+            <tr><td>Sales</td><td>50</td><td><code>/26</code> (<code>255.255.255.192</code>)</td><td><code>192.168.10.128</code></td><td><code>.129 – .190</code></td><td><code>192.168.10.191</code></td></tr>
+            <tr><td>IT Admin</td><td>20</td><td><code>/27</code> (<code>255.255.255.224</code>)</td><td><code>192.168.10.192</code></td><td><code>.193 – .222</code></td><td><code>192.168.10.223</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Interactive IPv4 Subnet Calculator</h3>
+      <div class="calc-grid">
+        <div>
+          <label for="ipInput">IPv4 Address</label>
+          <input id="ipInput" type="text" value="192.168.10.0" placeholder="e.g. 192.168.10.0" />
+        </div>
+        <div>
+          <label for="cidrInput">Prefix Length (CIDR)</label>
+          <select id="cidrInput"></select>
+        </div>
+        <div>
+          <button onclick="calculateSubnet()">Calculate</button>
+        </div>
+      </div>
+      <div id="calcError" class="error"></div>
+      <div id="calcResults" class="result-grid"></div>
+    </section>
+
+    <section id="s10">
+      <h2>10. Real-World Troubleshooting Scenarios</h2>
+      <div class="scenario">
+        <h3>Scenario 1: Can Ping IPs, Cannot Load Domains</h3>
+        <p><strong>Diagnosis:</strong> Run <code>nslookup example.com</code> and <code>ipconfig /all</code>.<br>
+        <strong>Root Cause &amp; Fix:</strong> Misconfigured/unreachable DNS server. Restore DNS IP (e.g., internal DNS, <code>1.1.1.1</code>, or <code>8.8.8.8</code>) and run <code>ipconfig /flushdns</code>.</p>
+      </div>
+      <div class="scenario">
+        <h3>Scenario 2: Device Stuck on 169.254.x.x (APIPA)</h3>
+        <p><strong>Diagnosis:</strong> Check DHCP server logs, lease pool exhaustion, and switch port VLAN.<br>
+        <strong>Root Cause &amp; Fix:</strong> DHCP unreachable. Expand scope/fix VLAN trunking, then run <code>ipconfig /release &amp;&amp; ipconfig /renew</code>.</p>
+      </div>
+      <div class="scenario">
+        <h3>Scenario 3: Suspicious Outbound Port 4444 Traffic</h3>
+        <p><strong>Diagnosis:</strong> Isolate host, inspect active sockets via <code>netstat -ano</code> and EDR telemetry.<br>
+        <strong>Root Cause &amp; Fix:</strong> Likely C2 beacon from phishing payload. Block destination IP on firewall, reimage host, reset credentials/MFA, and alert team.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Minor Project 01 &bull; Cybersecurity &amp; Computer Networking Foundations</div>
+  </footer>
+
+  <script>
+    const cidrSelect = document.getElementById("cidrInput");
+    for (let i = 0; i <= 32; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = "/" + i;
+      if (i === 25) opt.selected = true;
+      cidrSelect.appendChild(opt);
+    }
+
+    function ipToInt(ip) {
+      const parts = ip.trim().split(".");
+      if (parts.length !== 4) return null;
+      let res = 0;
+      for (const p of parts) {
+        if (!/^\d+$/.test(p)) return null;
+        const n = Number(p);
+        if (n < 0 || n > 255) return null;
+        res = (res << 8) + n;
+      }
+      return res >>> 0;
+    }
+
+    function intToIp(int) {
+      return [
+        (int >>> 24) & 255,
+        (int >>> 16) & 255,
+        (int >>> 8) & 255,
+        int & 255
+      ].join(".");
+    }
+
+    function calculateSubnet() {
+      const err = document.getElementById("calcError");
+      const out = document.getElementById("calcResults");
+      err.textContent = "";
+      out.innerHTML = "";
+
+      const ipInt = ipToInt(document.getElementById("ipInput").value);
+      const cidr = Number(cidrSelect.value);
+      if (ipInt === null) {
+        err.textContent = "Please enter a valid IPv4 address (e.g., 192.168.10.0).";
+        return;
+      }
+
+      const mask = cidr === 0 ? 0 : (0xffffffff << (32 - cidr)) >>> 0;
+      const network = (ipInt & mask) >>> 0;
+      const broadcast = (network | (~mask >>> 0)) >>> 0;
+      const total = Math.pow(2, 32 - cidr);
+      const usable = cidr >= 31 ? total : Math.max(0, total - 2);
+      const firstHost = cidr >= 31 ? network : (network + 1) >>> 0;
+      const lastHost = cidr >= 31 ? broadcast : (broadcast - 1) >>> 0;
+
+      const items = [
+        ["Network Address", intToIp(network) + "/" + cidr],
+        ["Subnet Mask", intToIp(mask)],
+        ["Broadcast Address", intToIp(broadcast)],
+        ["First Usable IP", intToIp(firstHost)],
+        ["Last Usable IP", intToIp(lastHost)],
+        ["Total / Usable IPs", total.toLocaleString() + " / " + usable.toLocaleString()]
+      ];
+
+      for (const [label, val] of items) {
+        const div = document.createElement("div");
+        div.className = "stat";
+        div.innerHTML = `<div class="stat-label">${label}</div><div class="stat-val">${val}</div>`;
+        out.appendChild(div);
+      }
+    }
+
+    calculateSubnet();
+  </script>
+</body>
+</html>
